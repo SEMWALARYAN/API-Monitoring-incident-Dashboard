@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+    <div class="app-container">
+        <%- include('partials/sidebar') %>
+        
+        <main class="main-content">
+            <%- include('partials/topbar') %>
+            
+            <div class="content-wrapper">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <h2 style="font-size: 16px; font-weight: 500;">System Event Log</h2>
+                        <select onchange="window.location.href='/incidents?status=' + this.value" class="form-control" style="width: auto; padding: 4px 8px; font-size: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                            <option value="ALL">All Events</option>
+                            <option value="DOWN">Failures Only</option>
+                            <option value="UP">Success Only</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <a href="/export/logs" class="btn btn-outline" style="text-decoration: none; padding: 6px 12px;"><span class="material-symbols-outlined" style="font-size: 16px; vertical-align: middle;">download</span> CSV</a>
+                        <a href="/export/logs/json" class="btn btn-outline" style="text-decoration: none; padding: 6px 12px;"><span class="material-symbols-outlined" style="font-size: 16px; vertical-align: middle;">data_object</span> JSON</a>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="log-flow">
+                        <% if (incidents && incidents.length > 0) { %>
+                            <% incidents.forEach(incident => { %>
+                                <div class="log-entry">
+                                    <div class="log-time"><%= incident.time %></div>
+                                    <div class="log-node <%= incident.status === 'DOWN' ? 'error' : '' %>"></div>
+                                    <div class="log-message">
+                                        <% if (incident.status === 'DOWN') { %>
+                                            <span class="error-text">[CRITICAL] Health check failed</span>
+                                        <% } else { %>
+                                            <span>[INFO] Health check success</span>
+                                        <% } %>
+                                        <span>Target: <span class="highlight"><%= incident.apiUrl %></span> (<%= incident.apiName %>)</span>
+                                        <span>Status Code: <%= incident.statusCode || 'N/A' %> | Latency: <%= incident.responseTime %>ms</span>
+                                        <% if (incident.errorDetails) { %>
+                                            <span class="error-text">Details: <%= incident.errorDetails %></span>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        <% } else { %>
+                            <div class="log-entry">
+                                <div class="log-message">
+                                    <span>No incidents or logs recorded yet.</span>
+                                </div>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+    <div class="app-container">
+        <%- include('partials/sidebar') %>
+        
+        <main class="main-content">
+            <%- include('partials/topbar') %>
+            
+            <div class="content-wrapper">
+                <div class="section">
+                    <div class="tabs">
+                        <div class="tab active">All Architecture Nodes</div>
+                        <div class="tab">Databases</div>
+                        <div class="tab">External APIs</div>
+                    </div>
+                    <table class="flow-table">
+                        <thead>
+                            <tr>
+                                <th>Service Node</th>
+                                <th>Routing Path</th>
+                                <th>Health</th>
+                                <th>p99 Latency</th>
+                                <th>Uptime (30d)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% apiList.forEach(api => { %>
+                                <tr>
+                                    <td>
+                                        <div class="cell-node">
+                                            <div class="node-icon"><span class="material-symbols-outlined">api</span></div>
+                                            <div class="node-name"><%= api.name %></div>
+                                        </div>
+                                    </td>
+                                    <td><span style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);"><%= api.url %></span></td>
+                                    <td>
+                                        <div class="cell-status">
+                                            <div class="status-indicator <%= api.status.toLowerCase() %>"></div>
+                                            <%= api.status %>
+                                        </div>
+                                    </td>
+                                    <td><span class="cell-latency"><%= api.responseTime %>ms</span></td>
+                                    <td><span style="font-family: var(--font-mono); font-size: 12px; color: <%= api.uptime < 99 ? 'var(--warning)' : 'var(--success)' %>;"><%= api.uptime %>%</span></td>
+                                    <td><button class="btn btn-outline">Trace logs</button></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

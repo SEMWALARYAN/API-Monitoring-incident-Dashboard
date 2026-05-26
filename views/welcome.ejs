@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Flow | Launch</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body class="welcome-body ethereal-bg">
+    <div class="vignette-overlay"></div>
+    <div class="welcome-container">
+        <div class="hero-content">
+            <h1 class="ethereal-title">NEXUS FLOW</h1>
+            <p class="ethereal-subtitle">SYSTEM MONITORING PROTOCOL</p>
+        </div>
+        
+        <button id="launchBtn" class="ethereal-btn">
+            <span class="btn-text">ENTER NEXUS</span>
+            <div class="btn-glow"></div>
+        </button>
+    </div>
+
+    <script>
+        const btn = document.getElementById('launchBtn');
+        const text = btn.querySelector('.btn-text');
+        
+        btn.addEventListener('click', () => {
+            btn.classList.add('activating');
+            text.style.opacity = '0';
+            
+            setTimeout(() => {
+                text.textContent = 'AWAKENING...';
+                text.style.opacity = '1';
+                
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 1000);
+            }, 300);
+        });
+    </script>
+</body>
+</html>

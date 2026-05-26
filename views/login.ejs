@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Flow | Authentication</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body ethereal-bg">
+    <div class="vignette-overlay"></div>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="logo" style="justify-content: center; margin-bottom: 24px;">
+                <span class="material-symbols-outlined logo-icon" style="font-size: 24px;">webhook</span>
+                <span style="font-size: 18px;">NexusFlow</span>
+            </div>
+            
+            <div class="tabs auth-tabs" style="margin-bottom: 24px; justify-content: center; border-bottom: none; background: transparent;">
+                <div class="tab active" id="tab-login" style="width: 50%; text-align: center;">Sign In</div>
+                <div class="tab" id="tab-register" style="width: 50%; text-align: center;">Register</div>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label>Operator ID (Username)</label>
+                    <input type="text" id="loginUsername" class="form-control" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Passcode</label>
+                    <input type="password" id="loginPassword" class="form-control" required autocomplete="current-password">
+                </div>
+                <div class="error-msg" id="loginError"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px; justify-content: center;">Authenticate</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label>New Operator ID</label>
+                    <input type="text" id="regUsername" class="form-control" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Passcode</label>
+                    <input type="password" id="regPassword" class="form-control" required autocomplete="new-password">
+                </div>
+                <div class="error-msg" id="regError"></div>
+                <button type="submit" class="btn btn-outline" style="width: 100%; margin-top: 16px; justify-content: center;">Register Identity</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const formLogin = document.getElementById('loginForm');
+        const formRegister = document.getElementById('registerForm');
+        
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('active');
+            tabRegister.classList.remove('active');
+            formLogin.style.display = 'block';
+            formRegister.style.display = 'none';
+        });
+        
+        tabRegister.addEventListener('click', () => {
+            tabRegister.classList.add('active');
+            tabLogin.classList.remove('active');
+            formRegister.style.display = 'block';
+            formLogin.style.display = 'none';
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('loginUsername').value;
+            const p = document.getElementById('loginPassword').value;
+            const errDiv = document.getElementById('loginError');
+            
+            try {
+                const res = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = '/';
+                } else {
+                    errDiv.textContent = data.error;
+                }
+            } catch(e) {
+                errDiv.textContent = 'Connection failed';
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('regUsername').value;
+            const p = document.getElementById('regPassword').value;
+            const errDiv = document.getElementById('regError');
+            
+            try {
+                const res = await fetch('/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = '/';
+                } else {
+                    errDiv.textContent = data.error;
+                }
+            } catch(e) {
+                errDiv.textContent = 'Connection failed';
+            }
+        });
+    </script>
+</body>
+</html>

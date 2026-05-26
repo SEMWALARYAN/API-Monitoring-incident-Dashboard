@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body>
+    <div class="app-container">
+        <%- include('partials/sidebar') %>
+        
+        <main class="main-content">
+            <%- include('partials/topbar') %>
+            
+            <div class="content-wrapper">
+                <div style="margin-bottom: 24px;">
+                    <h2 style="font-size: 16px; font-weight: 500;">Register API Endpoint</h2>
+                    <p style="color: var(--text-muted); font-size: 13px;">Add a new node to the monitoring flow.</p>
+                </div>
+                
+                <div class="section form-layout" style="padding: 24px;">
+                    <form id="addApiForm">
+                        <div class="form-group">
+                            <label>Service / Node Name</label>
+                            <input type="text" id="apiName" class="form-control" placeholder="e.g. Auth Gateway" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Target URL / Path</label>
+                            <input type="url" id="apiUrl" class="form-control" placeholder="https://api.internal.com/health" required>
+                        </div>
+                        
+                        <div style="display: flex; gap: 16px;">
+                            <div class="form-group" style="flex: 1;">
+                                <label>Polling Interval</label>
+                                <select id="apiInterval" class="form-control">
+                                    <option value="10000">10 Seconds</option>
+                                    <option value="30000" selected>30 Seconds</option>
+                                    <option value="60000">1 Minute</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label>Timeout Threshold (ms)</label>
+                                <input type="number" id="apiTimeout" class="form-control" value="5000">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 16px;">
+                            <label>Alert Routing</label>
+                            <div style="display: flex; gap: 16px; margin-top: 8px;">
+                                <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-primary); cursor: pointer;">
+                                    <input type="checkbox" checked style="accent-color: var(--text-primary);"> Slack Channel
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px; margin-top: 32px; border-top: 1px solid var(--border); padding-top: 24px;">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">Deploy Monitor</button>
+                            <button type="button" class="btn btn-outline" onclick="window.location.href='/'">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/js/dashboard.js"></script>
+    <script>
+        document.getElementById('addApiForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.textContent = 'Deploying...';
+            btn.disabled = true;
+
+            const name = document.getElementById('apiName').value;
+            const url = document.getElementById('apiUrl').value;
+            const interval = document.getElementById('apiInterval').value;
+            const timeout = document.getElementById('apiTimeout').value;
+
+            try {
+                const res = await fetch('/api/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, url, interval, timeout })
+                });
+
+                if (res.ok) {
+                    alert('Monitor deployed successfully');
+                    window.location.href = '/';
+                } else {
+                    const data = await res.json();
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) {
+                alert('Request failed');
+            } finally {
+                btn.textContent = 'Deploy Monitor';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

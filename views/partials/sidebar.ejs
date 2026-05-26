@@ -1,0 +1,58 @@
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <span class="material-symbols-outlined logo-icon">webhook</span>
+            <span>NexusFlow</span>
+        </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="/" class="nav-link <%= currentPath === '/' ? 'active' : '' %>">
+                    <span class="material-symbols-outlined">network_node</span>
+                    <span>Architecture View</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/api-details" class="nav-link <%= currentPath === '/api-details' ? 'active' : '' %>">
+                    <span class="material-symbols-outlined">data_object</span>
+                    <span>Node Health</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/incidents" class="nav-link <%= currentPath === '/incidents' ? 'active' : '' %>">
+                    <span class="material-symbols-outlined">terminal</span>
+                    <span>System Events</span>
+                </a>
+            </li>
+            <li class="nav-item" style="margin-top: 16px;">
+                <a href="/add-api" class="nav-link <%= currentPath === '/add-api' ? 'active' : '' %>">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Register Node</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="nav-section-title">Settings</div>
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <span class="material-symbols-outlined">tune</span>
+                    <span>Preferences</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/auth/logout" class="nav-link">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span>Disconnect</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    
+    <div style="padding: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted);">
+        <div style="width: 6px; height: 6px; border-radius: 50%; background: var(--success); box-shadow: 0 0 6px var(--success);"></div>
+        <span>Core Systems Operational</span>
+    </div>
+</aside>
